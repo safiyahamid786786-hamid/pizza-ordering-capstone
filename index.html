@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pizza Hut | Online Pizza Ordering</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#">🍕 PIZZA HUT</a>
+    <nav><a href="#menu">Menu</a><a href="#orders" id="ordersNav" hidden>Orders</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+    <button class="auth-button" id="authButton" type="button">Log in</button>
+    <button class="cart-button" id="cartButton">Cart <span id="cartCount">0</span></button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">FRESH • HOT • DELICIOUS</p>
+        <h1>Your pizza night<br><span>starts here.</span></h1>
+        <p>Explore vegetarian and non-vegetarian favourites, then add your picks to the cart.</p>
+        <a class="primary-button" href="#menu">Explore menu</a>
+      </div>
+      <div class="hero-art" aria-label="Illustration of a pizza">🍕</div>
+    </section>
+
+    <section class="menu-section" id="menu">
+      <div class="section-heading">
+        <div><p class="eyebrow">MADE FOR YOU</p><h2>Our pizza menu</h2></div>
+        <p>Choose from vegetarian and non-vegetarian favourites.</p>
+      </div>
+      <div class="menu-filters" role="group" aria-label="Filter pizzas by type">
+        <button class="filter-button active" type="button" data-filter="all" aria-pressed="true">All pizzas</button>
+        <button class="filter-button" type="button" data-filter="veg" aria-pressed="false">Vegetarian</button>
+        <button class="filter-button" type="button" data-filter="nonveg" aria-pressed="false">Non-vegetarian</button>
+      </div>
+      <p class="menu-status" id="menuStatus" role="status" aria-live="polite"></p>
+      <div class="menu-grid" id="menuGrid"></div>
+    </section>
+
+    <section class="orders-section" id="ordersSection" hidden>
+      <div class="section-heading">
+        <div><p class="eyebrow">YOUR ACCOUNT</p><h2>Your orders</h2></div>
+        <p>Recent orders placed from this account.</p>
+      </div>
+      <p class="orders-status" id="ordersStatus" role="status" aria-live="polite"></p>
+      <div class="orders-list" id="ordersList"></div>
+    </section>
+
+    <section class="about" id="about">
+      <h2>Good food. Good moments.</h2>
+      <p>Browse a Supabase-powered menu, create an account, and place or review delivery orders. This independent student project is not affiliated with Pizza Hut.</p>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <strong>🍕 Pizza Hut Project</strong>
+    <span>Educational demo website • Contact: hello@example.com</span>
+  </footer>
+
+  <div class="cart-panel" id="cartPanel" aria-live="polite">
+    <div class="cart-heading"><h2>Your cart</h2><button id="closeCart" aria-label="Close cart">✕</button></div>
+    <div id="cartItems"><p class="empty">Your cart is empty.</p></div>
+    <div class="cart-total"><strong>Total</strong><strong id="cartTotal">₹0</strong></div>
+    <button class="checkout-button" id="checkoutButton">Continue to checkout</button>
+    <p class="cart-note">Orders are saved to your account. No online payment is collected.</p>
+  </div>
+  <div class="overlay" id="overlay"></div>
+  <dialog class="auth-dialog" id="orderDialog" aria-labelledby="orderTitle">
+    <button class="auth-close" id="closeOrder" type="button" aria-label="Close order form">✕</button>
+    <p class="eyebrow">DELIVERY DETAILS</p>
+    <h2 id="orderTitle">Place your order</h2>
+    <p class="auth-intro">Your total is <strong id="orderTotal">₹0</strong>.</p>
+    <form id="orderForm">
+      <label for="customerName">Name</label>
+      <input id="customerName" name="customer_name" type="text" autocomplete="name" required maxlength="80">
+      <label for="deliveryAddress">Delivery address</label>
+      <textarea id="deliveryAddress" name="delivery_address" autocomplete="street-address" required minlength="5" maxlength="500" rows="3"></textarea>
+      <button class="checkout-button auth-submit" type="submit">Confirm order</button>
+    </form>
+    <p class="auth-message" id="orderMessage" role="status" aria-live="polite"></p>
+  </dialog>
+  <dialog class="auth-dialog" id="authDialog" aria-labelledby="authTitle">
+    <button class="auth-close" id="closeAuth" type="button" aria-label="Close sign-in dialog">✕</button>
+    <section id="loginView">
+      <p class="eyebrow">WELCOME BACK</p>
+      <h2 id="authTitle">Log in</h2>
+      <p class="auth-intro">Sign in to your pizza account.</p>
+      <form id="loginForm">
+        <label for="loginEmail">Email</label>
+        <input id="loginEmail" name="email" type="email" autocomplete="email" required maxlength="254">
+        <label for="loginPassword">Password</label>
+        <input id="loginPassword" name="password" type="password" autocomplete="current-password" required maxlength="128">
+        <button class="checkout-button auth-submit" type="submit">Log in</button>
+      </form>
+      <p class="auth-switch">New here? <button id="showRegister" type="button">Create an account</button></p>
+    </section>
+    <section id="registerView" hidden>
+      <p class="eyebrow">JOIN US</p>
+      <h2>Create account</h2>
+      <p class="auth-intro">Create an account to sign in on this device.</p>
+      <form id="registerForm">
+        <label for="registerName">Name</label>
+        <input id="registerName" name="name" type="text" autocomplete="name" required maxlength="80">
+        <label for="registerEmail">Email</label>
+        <input id="registerEmail" name="email" type="email" autocomplete="email" required maxlength="254">
+        <label for="registerPassword">Password</label>
+        <input id="registerPassword" name="password" type="password" autocomplete="new-password" required minlength="8" maxlength="128">
+        <button class="checkout-button auth-submit" type="submit">Create account</button>
+      </form>
+      <p class="auth-switch">Already registered? <button id="showLogin" type="button">Log in</button></p>
+    </section>
+    <p class="auth-message" id="authMessage" role="status" aria-live="polite"></p>
+  </dialog>
+  <script src="script.js"></script>
+</body>
+</html>

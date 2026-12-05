@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+.env
+pizza_orders.sqlite3
+pizza_orders.sqlite3-shm
+pizza_orders.sqlite3-wal
