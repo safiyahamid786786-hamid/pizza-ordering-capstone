@@ -104,9 +104,17 @@ pizza_hut_project/
 ├── server.py
 ├── test_server.py
 ├── supabase_schema.sql
+├── README.md
+├── Project_Presentation.pptx
+├── Project_Presentation.pdf
 ├── .env.example
 ├── .gitignore
-└── README.md
+└── screenshots/
+    ├── app-menu.png
+    ├── api-menu.png
+    ├── presentation-cover.png
+    ├── readme.png
+    └── supabase-schema.png
 ```
 
 ## Installation and Setup Instructions
@@ -135,7 +143,15 @@ The publishable key is used only as the public API identifier; database permissi
 
 ## Application Screenshots
 
-Screenshots should be added to a `screenshots/` directory after capturing the running application, API verification, and Supabase schema. Do not use mock screenshots to claim a feature is working.
+The evidence below was captured from the running application, the live API, the published project README, and the repository schema. The application is still a local demo; the schema screenshot documents the deployed SQL schema source.
+
+- [Responsive menu and dietary filters](screenshots/app-menu.png)
+- [Live menu API response](screenshots/api-menu.png)
+- [Supabase schema source](screenshots/supabase-schema.png)
+- [GitHub README](screenshots/readme.png)
+- [Presentation first page](screenshots/presentation-cover.png)
+
+The capstone presentation is available as [PowerPoint](Project_Presentation.pptx) and [PDF](Project_Presentation.pdf).
 
 ## Deployment Details
 
